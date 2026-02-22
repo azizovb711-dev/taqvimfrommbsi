@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+    <meta name="theme-color" content="#16a34a">
+    <title>Ramazon 2026 🌙</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <header class="hdr">
+            <div class="rw" id="RW">
+                <div class="rb" id="RB" onclick="toggleDD()">
+                    <span id="RF">🏙️</span>
+                    <span id="RN" style="font-size:.88rem;font-weight:700">Toshkent</span>
+                    <span id="RA" class="rba">▾</span>
+                </div>
+                <div class="dd" id="DD"></div>
+            </div>
+            <div class="hbs">
+                <button class="hb" id="THB" onclick="toggleTheme()">🌙</button>
+                <button class="hb" onclick="nav('sozlamalar')">⚙️</button>
+            </div>
+        </header>
+
+        <!-- HOME -->
+        <div id="pg-home" class="pg on">
+            <p style="font-size:.87rem;color:var(--mu);margin-bottom:.75rem;font-weight:500">Assalomu alaykum! Ramazon
+                muborak 🌙</p>
+            <div class="hero">
+                <div class="hc1"></div>
+                <div class="hc2"></div>
+                <div class="hmn">🌙</div>
+                <div class="ht">
+                    <div class="htl">Ramazon<b id="HDAY">—</b>-kun</div>
+                    <div class="chip" id="CHIP">⏱ <span id="CNT">...</span></div>
+                </div>
+                <p class="hdate" id="HDATE">—</p>
+                <div class="tg">
+                    <div class="tb">
+                        <div class="ti">🌅</div>
+                        <div class="tlab">Saharlik</div>
+                        <div class="tv" id="HSAH">—:—</div>
+                    </div>
+                    <div class="tb">
+                        <div class="ti">🌇</div>
+                        <div class="tlab">Iftorlik</div>
+                        <div class="tv" id="HIFT">—:—</div>
+                    </div>
+                </div>
+            </div>
+            <div class="sec">
+                <h2>📖 Bugungi duolar</h2><button class="secb" onclick="nav('duolar')">Barchasi →</button>
+            </div>
+            <div class="card">
+                <div class="cr" onclick="openMdl('sahar')">
+                    <div class="ib iby">🌅</div>
+                    <div>
+                        <div class="ct">Saharlik duosi</div>
+                        <div class="cs">Ro'za tutish niyati</div>
+                    </div><span class="ca">›</span>
+                </div>
+            </div>
+            <div class="card">
+                <div class="cr" onclick="openMdl('iftor')">
+                    <div class="ib ibb">🌙</div>
+                    <div>
+                        <div class="ct">Iftorlik duosi</div>
+                        <div class="cs">Og'iz ochish vaqti</div>
+                    </div><span class="ca">›</span>
+                </div>
+            </div>
+            <div class="sec">
+                <h2>📅 Taqvim</h2>
+            </div>
+            <div class="card">
+                <div class="cr" onclick="nav('taqvim')">
+                    <div class="ib ibg">📆</div>
+                    <div>
+                        <div class="ct">30 kunlik taqvim</div>
+                        <div class="cs">Hafta kuni va sana bilan</div>
+                    </div><span class="ca">›</span>
+                </div>
+            </div>
+            <div class="pc">
+                <div class="ph"><span>📊 Ramazon oyi</span><span id="HPCT">—</span></div>
+                <div class="pt">
+                    <div class="pf" id="HPF" style="width:0"></div>
+                </div>
+                <div class="pft"><span id="HPST">—</span><span id="HPLT">—</span></div>
+            </div>
+            <div class="sp"></div>
+        </div>
+
+        <!-- TAQVIM -->
+        <div id="pg-taqvim" class="pg">
+            <div class="tabs" style="margin-top:0">
+                <button class="tabb on" id="TQB-jadval" onclick="tqSwitch('jadval')">📅 30 kunlik jadval</button>
+                <button class="tabb" id="TQB-tumanlar" onclick="tqSwitch('tumanlar')">📍 Tumanlar</button>
+            </div>
+
+            <div id="TQP-jadval" class="tabp on">
+                <div class="cw">
+                    <table class="ctbl">
+                        <thead>
+                            <tr>
+                                <th>Kun</th>
+                                <th>Hafta / Sana</th>
+                                <th>🌅 Saharlik</th>
+                                <th>🌇 Iftorlik</th>
+                            </tr>
+                        </thead>
+                        <tbody id="CTBODY"></tbody>
+                    </table>
+                </div>
+                <p style="font-size:.68rem;color:var(--mu);margin-top:.7rem;text-align:center">📍 Manba: sajda.com ·
+                    Hanafiy mazhabi</p>
+            </div>
+
+            <div id="TQP-tumanlar" class="tabp">
+                <div class="sec" style="margin-top:0">
+                    <div>
+                        <div style="font-size:.92rem;font-weight:800" id="TQ_VIL_TITLE">📍 Toshkent tumanlari</div>
+                        <div style="font-size:.7rem;color:var(--mu);margin-top:.1rem">Bugungi saharlik va iftorlik ·
+                            bosib ko'ring</div>
+                    </div>
+                </div>
+                <div id="TQ_DIST_LIST"></div>
+                <p style="font-size:.65rem;color:var(--mu);margin-top:.7rem;text-align:center">📡 Astronomik hisob ·
+                    Sajda.com bilan ±1 daqiqa aniqlik</p>
+            </div>
+
+            <div class="sp"></div>
+        </div>
+
+        <!-- DUOLAR -->
+        <div id="pg-duolar" class="pg">
+            <div class="sec" style="margin-top:0">
+                <h2>📖 Duolar</h2>
+            </div>
+            <div class="sb">
+                <span>🔍</span>
+                <input type="text" id="DSRC" placeholder="Dua qidiring..." oninput="renderDuas(this.value)">
+            </div>
+            <div id="DLIST"></div>
+            <div class="sp"></div>
+        </div>
+
+        <!-- AMALLAR -->
+        <div id="pg-amallar" class="pg">
+            <div class="sec" style="margin-top:0">
+                <h2>✅ Kunlik amallar</h2>
+                <button class="secb" onclick="resetAct()">🔄 Tozalash</button>
+            </div>
+            <div class="tabs">
+                <button class="tabb on" id="TB-list" onclick="switchTab('list')">📋 Amallar</button>
+                <button class="tabb" id="TB-graph" onclick="switchTab('graph')">📊 Natijalar</button>
+            </div>
+            <div class="tabp on" id="TP-list">
+                <div class="asr">
+                    <div class="asb">
+                        <div class="asn" id="SD">0</div>
+                        <div class="asl">Bajarildi</div>
+                    </div>
+                    <div class="asb">
+                        <div class="asn" id="SL">0</div>
+                        <div class="asl">Qolgan</div>
+                    </div>
+                    <div class="asb">
+                        <div class="asn" id="SP">0</div>
+                        <div class="asl">Ball</div>
+                    </div>
+                </div>
+                <div id="ALIST"></div>
+                <div class="af">
+                    <div class="aft">➕ Yangi amal qo'shish</div>
+                    <div class="fr">
+                        <input class="fi" id="NNM" placeholder="Amal nomi..." maxlength="60">
+                        <input class="fi sm" id="NPT" type="number" placeholder="Ball" min="1" max="999" value="10">
+                    </div>
+                    <div class="fr">
+                        <input class="fi" id="NSB" placeholder="Izoh (ixtiyoriy)..." maxlength="80">
+                        <button class="fb" onclick="addAct()">Qo'shish</button>
+                    </div>
+                    <div class="fh">💡 Masalan: "Kitob o'qish", "Suv ichish"...</div>
+                </div>
+            </div>
+            <div class="tabp" id="TP-graph">
+                <div class="gcard">
+                    <div class="gtitle">📊 Bugungi amallar natijalari</div>
+                    <div class="grows" id="GT"></div>
+                    <div class="gleg">
+                        <div class="gli">
+                            <div class="gld gld-g"></div>Bajarildi
+                        </div>
+                        <div class="gli">
+                            <div class="gld gld-r"></div>Bajarilmadi
+                        </div>
+                    </div>
+                </div>
+                <div class="gcard">
+                    <div class="gtitle">📈 Haftalik ball tarixi</div>
+                    <div class="grows" id="GW"></div>
+                    <div class="gleg">
+                        <div class="gli">
+                            <div class="gld gld-g"></div>Ball (eng ko'p: <span id="WMX">0</span>)
+                        </div>
+                    </div>
+                </div>
+                <div class="asr" style="margin-top:.3rem">
+                    <div class="asb">
+                        <div class="asn" id="GS1">0</div>
+                        <div class="asl">Jami ball</div>
+                    </div>
+                    <div class="asb">
+                        <div class="asn" id="GS2">0</div>
+                        <div class="asl">Streak</div>
+                    </div>
+                    <div class="asb">
+                        <div class="asn" id="GS3">0</div>
+                        <div class="asl">Eng yaxshi</div>
+                    </div>
+                </div>
+            </div>
+            <div class="sp"></div>
+        </div>
+
+        <!-- SOZLAMALAR -->
+        <div id="pg-sozlamalar" class="pg">
+            <div class="sec" style="margin-top:0">
+                <h2>⚙️ Sozlamalar</h2>
+            </div>
+
+            <div class="sg">
+                <div class="sgh">🎨 Ko'rinish</div>
+                <div class="theme-row">
+                    <label class="tog" id="DTOG">
+                        <input type="checkbox" id="DTG" onchange="setTheme(this.checked?'dark':'light')">
+                        <div class="togtr"></div>
+                        <div class="togth"></div>
+                    </label>
+                    <div class="theme-left">
+                        <span class="sgi">🌙</span>
+                        <div class="sginf">
+                            <div class="sglb">Tungi rejim</div>
+                            <div class="sgsb">Dark mode</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sg">
+                <div class="sgh">🔔 Bildirishnomalar</div>
+                <div class="sgr">
+                    <span class="sgi">🔔</span>
+                    <div class="sginf">
+                        <div class="sglb">Bildirishnomalar</div>
+                        <div class="sgsb">Saharlik va iftorlik eslatmalari</div>
+                    </div>
+                    <span class="nbdg off" id="NBD">O'chiq</span>
+                    <button class="fb" style="padding:.38rem .7rem;font-size:.76rem;margin-left:.4rem"
+                        onclick="enableNotif()">Yoqish</button>
+                </div>
+                <div class="sgr">
+                    <span class="sgi">🌅</span>
+                    <div class="sginf">
+                        <div class="sglb">Saharlik eslatmasi</div>
+                        <div class="sgsb">Necha daqiqa oldin</div>
+                    </div>
+                    <select class="sgs" id="SOF" onchange="saveSet()">
+                        <option value="5">5 daqiqa</option>
+                        <option value="10">10 daqiqa</option>
+                        <option value="15" selected>15 daqiqa</option>
+                        <option value="20">20 daqiqa</option>
+                        <option value="30">30 daqiqa</option>
+                    </select>
+                </div>
+                <div class="sgr">
+                    <span class="sgi">🌇</span>
+                    <div class="sginf">
+                        <div class="sglb">Iftorlik eslatmasi</div>
+                        <div class="sgsb">Necha daqiqa oldin</div>
+                    </div>
+                    <select class="sgs" id="IOF" onchange="saveSet()">
+                        <option value="5">5 daqiqa</option>
+                        <option value="10" selected>10 daqiqa</option>
+                        <option value="15">15 daqiqa</option>
+                        <option value="20">20 daqiqa</option>
+                    </select>
+                </div>
+                <div class="sgr">
+                    <span class="sgi">⏰</span>
+                    <div class="sginf">
+                        <div class="sglb">Keyingi eslatma</div>
+                        <div class="sgsb" id="NXT">—</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="cr" onclick="nav('haqida')">
+                    <div class="ib ibp">ℹ️</div>
+                    <div>
+                        <div class="ct">Ilova haqida</div>
+                        <div class="cs">MBSI School · Mualliflik</div>
+                    </div>
+                    <span class="ca">›</span>
+                </div>
+            </div>
+            <div class="sp"></div>
+        </div>
+
+        <!-- HAQIDA -->
+        <div id="pg-haqida" class="pg">
+            <div class="sec" style="margin-top:0">
+                <h2>ℹ️ Ilova haqida</h2>
+                <button class="secb" onclick="nav('sozlamalar')">← Orqaga</button>
+            </div>
+            <div class="abh">
+                <div class="abl">🌙</div>
+                <div class="abn">Ramazon Taqvimi 2026</div>
+                <div class="abv">Versiya 1.0.5</div>
+                <div class="abdiv"></div>
+                <div class="absc">
+                    <strong>🏫 MBSI School</strong>
+                    tomonidan yaratilgan va rivojlantirilgan.<br>
+                    Barcha huquqlar himoyalangan © 2026
+                </div>
+            </div>
+            <div class="abcard">
+                <div class="abct">📜 Mualliflik huquqi</div>
+                <div class="abtx">
+                    <strong>© 2026 MBSI School. Barcha huquqlar himoyalangan.</strong><br><br>
+                    Ushbu ilova <strong>MBSI School</strong> tomonidan ta'lim va jamoat manfaati uchun
+                    yaratilgan. Dizayn, kod, taqvim va kontent mualliflik huquqi bilan himoyalangan.<br><br>
+                    Shaxsiy maqsadda foydalanish ruxsat etiladi. Tijorat maqsadida foydalanish uchun maktab roziligini
+                    olish talab etiladi.<br><br>
+                    <strong>Vaqt manbalari:</strong><br>
+                    • sajda.com — O'zbekiston rasmiy taqvimi<br>
+                    • savol-javob.com — Toshkent rasmiy Ramazon taqvimi<br><br>
+                    Hisoblash usuli: Hanafiy mazhabiga ko'ra.
+                </div>
+            </div>
+            <div class="abcard">
+                <div class="abct">🏫 MBSI School</div>
+                <div class="abtx">
+                    <strong>MBSI School</strong> — zamonaviy ta'lim muassasasi.<br><br>
+                    Ushbu ilova maktab o'quvchilari uchun yaratilgan <strong>ijtimoiy loyiha</strong>.<br><br>
+                    <strong>🌐 Veb-sayt:</strong> mbs-school.uz<br>
+                    <strong>📍 Joylashuv:</strong> O'zbekiston
+                </div>
+            </div>
+            <div class="abcard">
+                <div class="abct">⚠️ Mas'uliyat cheklovi</div>
+                <div class="abtx">Vaqtlar astronomik hisob-kitoblarga asoslangan. Rasmiy diniy tashkilotlar e'lonlariga
+                    ham murojaat qilishingiz tavsiya etiladi.</div>
+            </div>
+            <div class="sp"></div>
+        </div>
+    </div>
+    <nav class="bnav">
+        <button class="nb on" id="NB-home" onclick="nav('home')"><span class="ni">🏠</span><span>Asosiy</span></button>
+        <button class="nb" id="NB-taqvim" onclick="nav('taqvim')"><span class="ni">📅</span><span>Taqvim</span></button>
+        <button class="nb" id="NB-duolar" onclick="nav('duolar')"><span class="ni">📖</span><span>Duolar</span></button>
+        <button class="nb" id="NB-amallar" onclick="nav('amallar')"><span
+                class="ni">✅</span><span>Amallar</span></button>
+    </nav>
+    <div class="mbg" id="MBG" onclick="if(event.target===this)closeMdl()">
+        <div class="msh">
+            <div class="mhd"></div>
+            <div class="mtt" id="MTT">—</div>
+            <div class="arabic" id="MAR">—</div>
+            <div class="trl" id="MTL">—</div>
+            <div class="trn" id="MTR">—</div>
+        </div>
+    </div>
+    <div class="toast" id="TST"></div>
+    <script src="app.js"></script>
+</body>
+
+</html>
